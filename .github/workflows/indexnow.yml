@@ -1,0 +1,18 @@
+name: IndexNow (Bing, Yandex)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["sitemap.xml", "*/sitemap.xml"]
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Anahtar dosyasinin yayinda olmasini bekle
+        run: |
+          for i in $(seq 1 30); do
+            curl -fsS https://hemen-oyna.com/58894778624861016c9a05675ef1f8b5.txt && break
+            sleep 20
+          done
+      - run: python3 .github/scripts/indexnow.py
