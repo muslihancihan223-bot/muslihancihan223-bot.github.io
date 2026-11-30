@@ -6,7 +6,7 @@ import json, sys, os, re, html, shutil, datetime
 SRC, OUT = sys.argv[1], sys.argv[2]
 BASE = "https://hemen-oyna.com"
 SITE = "HemenOyna"
-ADSTERRA_KEY = "3997af85d4829bbacda7b2484c989903"
+ADSTERRA_KEY = "66c168afdc5e023997fa438ff5ca3513"
 GOAT = "yorunge"
 TODAY = datetime.date.today().isoformat()
 

@@ -9,7 +9,7 @@ SRC, SITE_DIR = sys.argv[1], sys.argv[2]
 ONLY = sys.argv[3].split(",") if len(sys.argv) > 3 else LANGS
 BASE = "https://hemen-oyna.com"
 SITE = "HemenOyna"
-ADSTERRA_KEY = "3997af85d4829bbacda7b2484c989903"
+ADSTERRA_KEY = "66c168afdc5e023997fa438ff5ca3513"
 TODAY = datetime.date.today().isoformat()
 MENU = ["arcade", "puzzle", "action", "racing", "car", "sports", "girls", "multiplayer", "shooting", "kids"]
 
