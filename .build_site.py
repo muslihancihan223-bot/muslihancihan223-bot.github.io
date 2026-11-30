@@ -103,7 +103,7 @@ def page(title, desc, body, path, extra_head=""):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
-<meta property="og:url" content="{canon}"><meta name="theme-color" content="#12132b">{extra_head}
+<meta property="og:url" content="{canon}"><meta name="theme-color" content="#12132b"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HemenOyna">{extra_head}
 <style>{CSS}#langs{{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;margin:0 auto 14px;max-width:900px}}#langs a{{text-decoration:none;color:#c3c5dc}}</style></head><body>
 <header><a class="logo" href="/">Hemen<b>Oyna</b></a>
 <form class="s" action="/ara/"><input name="q" placeholder="Oyun ara…" aria-label="Oyun ara"></form></header>
