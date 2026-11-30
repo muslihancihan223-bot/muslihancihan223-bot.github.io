@@ -104,13 +104,13 @@ def page(title, desc, body, path, extra_head=""):
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canon}"><meta name="theme-color" content="#12132b"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HemenOyna">{extra_head}
-<style>{CSS}#langs{{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;margin:0 auto 14px;max-width:900px}}#langs a{{text-decoration:none;color:#c3c5dc}}</style></head><body>
+<style>{CSS}#langs{{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;margin:0 auto 14px;max-width:900px}}#langs a{{text-decoration:none;color:#c3c5dc}}</style><link rel="stylesheet" href="/assets/platform.css"></head><body>
 <header><a class="logo" href="/">Hemen<b>Oyna</b></a>
 <form class="s" action="/ara/"><input name="q" placeholder="Oyun ara…" aria-label="Oyun ara"></form></header>
 <nav class="c"><a href="/">🔥 Popüler</a><a href="/turkce/">🇹🇷 Türkçe</a>{menu}<a href="#langs">🌍 Languages</a></nav>
 <main>{body}</main>
 <footer><div id="langs"></div>{SITE} · İndirme yok, kayıt yok — tarayıcıda ücretsiz oyna · <a href="/gizlilik/">Gizlilik</a><br>Oyunlar Playgama ortaklığıyla sunulur.</footer>
-<script src="/assets/langs.js" defer></script>{GOAT_JS}</body></html>"""
+<script src="/assets/platform.js" defer></script><script src="/assets/langs.js" defer></script>{GOAT_JS}</body></html>"""
 
 
 def card(g):
@@ -127,7 +127,7 @@ def write(path, content):
 
 if os.path.isdir(OUT):
     for n in os.listdir(OUT):
-        if n in (".git", "README.md", "isgal", "isgal.png", "yorunge.png", "originals", "assets", "manifest.webmanifest", "sw.js", "offline.html", ".github", "58894778624861016c9a05675ef1f8b5.txt"):  # elle eklenen oyunlar silinmesin
+        if n in (".git", "README.md", "isgal", "isgal.png", "yorunge.png", "originals", "oyunlarim", "assets", "manifest.webmanifest", "sw.js", "offline.html", ".github", "58894778624861016c9a05675ef1f8b5.txt"):  # elle eklenen oyunlar silinmesin
             continue
         p = os.path.join(OUT, n)
         shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)

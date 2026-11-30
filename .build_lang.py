@@ -81,11 +81,11 @@ def build(lang):
     def page(title, desc, body, path, head=""):
         return (f'<!DOCTYPE html><html lang="{hl}"{dirattr}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
                 f'<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{BASE}{path}">'
-                f'<meta property="og:title" content="{esc(title)}"><meta property="og:url" content="{BASE}{path}"><link rel="stylesheet" href="/assets/site.css"><meta name="theme-color" content="#12132b"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HemenOyna">{head}</head><body>'
+                f'<meta property="og:title" content="{esc(title)}"><meta property="og:url" content="{BASE}{path}"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/platform.css"><meta name="theme-color" content="#12132b"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HemenOyna">{head}</head><body>'
                 f'<header><a class="logo" href="/{lang}/">Hemen<b>Oyna</b></a><form class="s" action="/{lang}/search/"><input name="q" placeholder="{esc(T["search"])}" aria-label="{esc(T["search_h"])}"></form></header>'
                 f'<nav class="c"><a href="/{lang}/">{T["popular"]}</a>{menu}</nav><main>{body}</main>'
                 f'<footer><div id="langs"></div>{SITE} · {T["foot"]} · <a href="/gizlilik/">{T["privacy"]}</a><br>{T["partner"]}</footer>'
-                f'<script src="/assets/langs.js" defer></script><script data-goatcounter="https://yorunge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>')
+                f'<script src="/assets/platform.js" defer></script><script src="/assets/langs.js" defer></script><script data-goatcounter="https://yorunge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>')
 
     def card(g):
         return f'<a class="card" href="/{lang}/game/{g["slug"]}/"><img loading="lazy" src="{esc(g["img"])}" alt="{esc(g["title"])}"><span>{esc(g["title"])}</span></a>'
