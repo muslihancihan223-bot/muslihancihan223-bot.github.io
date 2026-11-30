@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.hemenoyna.app",
+    "sha256_cert_fingerprints": ["18:EF:63:49:89:5B:CE:01:53:F2:9D:90:20:8F:88:4A:98:26:B1:F5:D1:18:A4:43:36:10:2C:89:DD:33:00:5B"]
+  }
+}]

@@ -127,7 +127,7 @@ def write(path, content):
 
 if os.path.isdir(OUT):
     for n in os.listdir(OUT):
-        if n in (".git", "README.md", "isgal", "isgal.png", "yorunge.png", "originals", "oyunlarim", "assets", "manifest.webmanifest", "sw.js", "offline.html", ".github", "58894778624861016c9a05675ef1f8b5.txt"):  # elle eklenen oyunlar silinmesin
+        if n in (".git", "README.md", "isgal", "isgal.png", "yorunge.png", "originals", "oyunlarim", ".well-known", "assets", "manifest.webmanifest", "sw.js", "offline.html", ".github", "58894778624861016c9a05675ef1f8b5.txt"):  # elle eklenen oyunlar silinmesin
             continue
         p = os.path.join(OUT, n)
         shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
