@@ -51,6 +51,6 @@ h2 a{color:var(--tx)}
 .ho-nav a.on{color:var(--cy)}
 @media (min-width:1000px){.ho-nav{display:none}body{padding-bottom:0}}
 .ho-row h2 small{color:var(--mut);font-weight:600;font-size:13px;margin-left:auto}
-#ho-pwa{bottom:76px!important}
+#ho-pwa{bottom:auto!important;top:62px}
 @media (max-width:700px){.feat{padding:10px 12px;gap:12px;flex-wrap:nowrap;align-items:center}.feat img{width:76px;flex:none}
 .feat h2{font-size:15px;margin:0 0 2px}.feat>div{font-size:12.5px;line-height:1.35;min-width:0!important}.feat .btn{padding:6px 12px;margin-top:6px;font-size:13px}}
