@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Kıvrım.io — Yılan .io Oyunu | HemenOyna</title>
+<meta name="description" content="Işık topla, büyü, diğer yılanları kendi gövdene çarptır! Ücretsiz .io yılan oyunu, indirmeden tarayıcıda oyna. HemenOyna'nın kendi oyunu.">
+<link rel="canonical" href="https://hemen-oyna.com/originals/kivrim-io/">
+<meta name="theme-color" content="#12132b"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/originals/og.css">
+<style>html,body{overflow:hidden}canvas{position:fixed;left:0;top:41px;touch-action:none}
+#hud{position:fixed;top:50px;left:10px;font-weight:800;font-size:15px;text-shadow:0 1px 3px #000;pointer-events:none}
+#lb{position:fixed;top:50px;right:10px;font-size:12px;line-height:1.5;text-align:right;color:#c3c5dc;pointer-events:none;text-shadow:0 1px 3px #000}
+#boost{position:fixed;right:18px;bottom:22px;width:74px;height:74px;border-radius:50%;border:2px solid #ffd23f;background:#ffd23f33;color:#ffd23f;font-weight:900;font-size:13px;display:none}
+</style></head><body>
+<script src="/originals/og.js"></script>
+<script>OG.bar("Kıvrım.io")</script>
+<canvas id="c"></canvas><div id="hud"></div><div id="lb"></div><button id="boost">⚡</button>
+<div class="og-over on" id="over"><div class="card"><h2>Kıvrım.io</h2><p id="oP"></p><button class="og-btn" id="play"></button></div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var cv=$("c"),x=cv.getContext("2d"),W,H,dpr,WORLD=2600,food=[],snakes=[],me=null,cam={x:0,y:0},aim={x:1,y:0},boosting=false,best=OG.best("kivrim");
+var NAMES=["Neon","Zıpzıp","Turbo","Gölge","Kuyruk","Şimşek","Pixel","Ninja","Kobra","Volt","Ayaz","Mavi"];
+var HUES=[190,320,50,140,270,25,0,210];
+$("play").textContent=OG.t("Oyna","Play");
+$("oP").innerHTML=OG.t("Işıkları topla ve büyü.<br>Başkasının gövdesine çarparsan biter; onları seninkine çarptır!<br><small>Parmağını ya da fareni yönlendir. ⚡ hızlandırır.</small>","Eat the lights and grow.<br>Hit another snake's body and you're out — make them hit yours!<br><small>Steer with your finger or mouse. ⚡ boosts.</small>")+"<br><br>"+OG.t("Rekor: ","Best: ")+best;
+function size(){dpr=window.devicePixelRatio||1;W=innerWidth;H=innerHeight-41;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+"px";cv.style.height=H+"px";x.setTransform(dpr,0,0,dpr,0,0)}
+function rnd(a,b){return a+Math.random()*(b-a)}
+function addFood(px,py,v,h){food.push({x:px==null?rnd(40,WORLD-40):px,y:py==null?rnd(40,WORLD-40):py,v:v||1,h:h==null?HUES[Math.random()*HUES.length|0]:h})}
+function mk(isMe){var a=rnd(0,6.28),px=rnd(300,WORLD-300),py=rnd(300,WORLD-300),s={pts:[],len:isMe?24:rnd(16,60),dir:a,me:isMe,h:isMe?190:HUES[Math.random()*HUES.length|0],
+ name:isMe?OG.t("Sen","You"):NAMES[Math.random()*NAMES.length|0],alive:true,tgt:a,think:0,sp:0};
+ for(var i=0;i<s.len;i++)s.pts.push({x:px-Math.cos(a)*i*6,y:py-Math.sin(a)*i*6});return s}
+function start(){food=[];snakes=[];for(var i=0;i<700;i++)addFood();me=mk(true);snakes.push(me);for(i=0;i<14;i++)snakes.push(mk(false));
+ $("over").classList.remove("on");$("boost").style.display="block"}
+function radius(s){return 7+Math.min(14,Math.sqrt(s.len)*0.9)}
+function step(s){var head=s.pts[0],tgt;
+ if(s.me){tgt=Math.atan2(aim.y,aim.x)}else{s.think--;if(s.think<=0){s.think=rnd(8,30)|0;var bestF=null,bd=1e9;for(var k=0;k<40;k++){var f=food[Math.random()*food.length|0];if(!f)continue;var d=(f.x-head.x)*(f.x-head.x)+(f.y-head.y)*(f.y-head.y);if(d<bd){bd=d;bestF=f}}
+   s.tgt=bestF?Math.atan2(bestF.y-head.y,bestF.x-head.x):s.dir+rnd(-1,1);
+   if(head.x<150||head.y<150||head.x>WORLD-150||head.y>WORLD-150)s.tgt=Math.atan2(WORLD/2-head.y,WORLD/2-head.x);
+   snakes.forEach(function(o){if(o===s||!o.alive)return;for(var j=0;j<o.pts.length;j+=4){var p=o.pts[j],dd=(p.x-head.x)*(p.x-head.x)+(p.y-head.y)*(p.y-head.y);if(dd<70*70){s.tgt=Math.atan2(head.y-p.y,head.x-p.x);return}}})}
+  tgt=s.tgt}
+ var diff=Math.atan2(Math.sin(tgt-s.dir),Math.cos(tgt-s.dir));s.dir+=Math.max(-0.13,Math.min(0.13,diff));
+ var boost=(s.me&&boosting&&s.len>18)||(!s.me&&s.sp>0);if(!s.me&&Math.random()<0.004&&s.len>30)s.sp=30;if(s.sp>0)s.sp--;
+ var v=boost?6.2:3.4;var nx=head.x+Math.cos(s.dir)*v,ny=head.y+Math.sin(s.dir)*v;s.pts.unshift({x:nx,y:ny});
+ if(boost&&Math.random()<0.25){s.len-=0.5;var tl=s.pts[s.pts.length-1];addFood(tl.x,tl.y,0.5,s.h)}
+ var need=Math.floor(s.len*(6/v)*v/6);while(s.pts.length>Math.max(8,s.len))s.pts.pop();
+ if(nx<0||ny<0||nx>WORLD||ny>WORLD)kill(s)}
+function kill(s){if(!s.alive)return;s.alive=false;for(var i=0;i<s.pts.length;i+=2)addFood(s.pts[i].x+rnd(-6,6),s.pts[i].y+rnd(-6,6),1.6,s.h);
+ if(s.me){OG.beep(160,.3,"sawtooth",.06);OG.buzz(60);var sc=Math.floor(me.len);best=OG.best("kivrim",sc);
+  $("oP").innerHTML=OG.t("Uzunluk: <b>","Length: <b>")+sc+"</b><br>"+OG.t("Rekor: ","Best: ")+best;$("play").textContent=OG.t("Tekrar oyna","Play again");$("over").classList.add("on");$("boost").style.display="none"}
+ else setTimeout(function(){if(me&&me.alive)snakes.push(mk(false))},2500)}
+function collide(){snakes.forEach(function(s){if(!s.alive)return;var h=s.pts[0],r=radius(s);
+ for(var i=food.length-1;i>=0;i--){var f=food[i],dx=f.x-h.x,dy=f.y-h.y;if(dx*dx+dy*dy<(r+8)*(r+8)){s.len+=f.v;food.splice(i,1);if(s.me)OG.beep(600+Math.random()*200,.03,"sine",.025)}}
+ snakes.forEach(function(o){if(o===s||!o.alive||!s.alive)return;var ro=radius(o);for(var j=3;j<o.pts.length;j+=2){var p=o.pts[j],dx=p.x-h.x,dy=p.y-h.y;if(dx*dx+dy*dy<(ro*0.8+r*0.5)*(ro*0.8+r*0.5)){kill(s);if(o.me)OG.beep(900,.1,"triangle");return}}})});
+ while(food.length<650)addFood()}
+function draw(){x.fillStyle="#0b0c1d";x.fillRect(0,0,W,H);var z=Math.max(0.55,1-me.len/900);
+ x.save();x.translate(W/2,H/2);x.scale(z,z);x.translate(-cam.x,-cam.y);
+ x.strokeStyle="#1b1d3d";x.lineWidth=1;var g=60,sx=Math.floor((cam.x-W/z)/g)*g,sy=Math.floor((cam.y-H/z)/g)*g;
+ for(var gx=sx;gx<cam.x+W/z;gx+=g){x.beginPath();x.moveTo(gx,cam.y-H/z);x.lineTo(gx,cam.y+H/z);x.stroke()}
+ for(var gy=sy;gy<cam.y+H/z;gy+=g){x.beginPath();x.moveTo(cam.x-W/z,gy);x.lineTo(cam.x+W/z,gy);x.stroke()}
+ x.strokeStyle="#ff4f5e";x.lineWidth=6;x.strokeRect(0,0,WORLD,WORLD);
+ food.forEach(function(f){if(Math.abs(f.x-cam.x)>W/z||Math.abs(f.y-cam.y)>H/z)return;x.fillStyle="hsl("+f.h+",100%,62%)";x.beginPath();x.arc(f.x,f.y,3+f.v*1.6,0,7);x.fill()});
+ snakes.forEach(function(s){if(!s.alive)return;var r=radius(s);for(var i=s.pts.length-1;i>=0;i-=2){var p=s.pts[i];x.fillStyle="hsl("+s.h+",100%,"+(i%8<4?58:48)+"%)";x.beginPath();x.arc(p.x,p.y,r,0,7);x.fill()}
+  var h=s.pts[0];x.fillStyle="#fff";[-1,1].forEach(function(k){var ex=h.x+Math.cos(s.dir+k*0.6)*r*0.55,ey=h.y+Math.sin(s.dir+k*0.6)*r*0.55;x.beginPath();x.arc(ex,ey,r*0.32,0,7);x.fill();x.fillStyle="#0b0c1d";x.beginPath();x.arc(ex+Math.cos(s.dir)*r*.12,ey+Math.sin(s.dir)*r*.12,r*0.16,0,7);x.fill();x.fillStyle="#fff"});
+  x.fillStyle="rgba(255,255,255,.75)";x.font="bold 13px system-ui";x.textAlign="center";x.fillText(s.name,h.x,h.y-r-8)});
+ x.restore();
+ $("hud").textContent=OG.t("Uzunluk: ","Length: ")+Math.floor(me.len);
+ var top=snakes.filter(function(s){return s.alive}).sort(function(a,b){return b.len-a.len}).slice(0,5);
+ $("lb").innerHTML=top.map(function(s,i){return(i+1)+". "+(s.me?"<b style='color:#41f0ff'>":"")+s.name+" "+Math.floor(s.len)+(s.me?"</b>":"")}).join("<br>")}
+function loop(){if(me&&me.alive){snakes.forEach(function(s){if(s.alive)step(s)});collide();snakes=snakes.filter(function(s){return s.alive});
+  var h=me.pts[0];cam.x+=(h.x-cam.x)*0.2;cam.y+=(h.y-cam.y)*0.2}
+ if(me)draw();requestAnimationFrame(loop)}
+function setAim(e){var b=cv.getBoundingClientRect(),px=e.clientX-b.left-W/2,py=e.clientY-b.top-H/2;if(px*px+py*py>16){aim.x=px;aim.y=py}}
+cv.addEventListener("pointermove",setAim);cv.addEventListener("pointerdown",function(e){setAim(e)});
+var bb=$("boost");bb.addEventListener("pointerdown",function(e){e.stopPropagation();boosting=true});["pointerup","pointerleave","pointercancel"].forEach(function(n){bb.addEventListener(n,function(){boosting=false})});
+document.addEventListener("keydown",function(e){if(e.code==="Space")boosting=true});document.addEventListener("keyup",function(e){if(e.code==="Space")boosting=false});
+cv.addEventListener("mousedown",function(){boosting=true});cv.addEventListener("mouseup",function(){boosting=false});
+$("play").onclick=start;window.addEventListener("resize",size);size();
+me=mk(true);cam.x=me.pts[0].x;cam.y=me.pts[0].y;me.alive=false;for(var i=0;i<500;i++)addFood();loop();
+})();
+</script>
+<script data-goatcounter="https://yorunge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

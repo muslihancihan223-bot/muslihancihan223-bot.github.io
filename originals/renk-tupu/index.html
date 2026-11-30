@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Renk Tüpü — Top Sıralama Bulmacası | HemenOyna</title>
+<meta name="description" content="Renkli topları tüplere ayır, her tüpte tek renk kalsın! Yüzlerce bölüm, ücretsiz ve indirmeden oyna. HemenOyna'nın kendi oyunu.">
+<link rel="canonical" href="https://hemen-oyna.com/originals/renk-tupu/">
+<meta name="theme-color" content="#12132b"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/originals/og.css">
+<style>
+#wrap{max-width:560px;margin:0 auto;padding:0 10px}
+#tubes{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px;padding:14px 4px;min-height:300px}
+.tube{width:52px;height:206px;border:3px solid #41f0ff66;border-top:none;border-radius:0 0 28px 28px;display:flex;flex-direction:column-reverse;align-items:center;padding:4px 0;gap:3px;cursor:pointer;transition:transform .12s,border-color .12s;background:#0b0c1d88}
+.tube.sel{transform:translateY(-14px);border-color:#ffd23f}
+.tube.done{border-color:#5bff9b}
+.ball{width:42px;height:42px;border-radius:50%;box-shadow:inset -6px -8px 0 rgba(0,0,0,.22),inset 6px 6px 0 rgba(255,255,255,.25)}
+#row{display:flex;gap:8px;justify-content:center;margin:6px 0}
+</style></head><body>
+<script src="/originals/og.js"></script>
+<script>OG.bar(OG.t("Renk Tüpü","Color Tubes"))</script>
+<div id="wrap">
+  <div class="og-hud"><div class="og-box"><small id="lL">Bölüm</small><span id="lvl">1</span></div>
+    <div class="og-box"><small id="lM">Hamle</small><span id="mv">0</span></div></div>
+  <div id="tubes"></div>
+  <div id="row"><button class="og-btn alt" id="undo">↶</button><button class="og-btn alt" id="reset"></button><button class="og-btn" id="add">+</button></div>
+  <p class="og-help" id="help"></p>
+  <p class="og-more"><a id="more" href="/originals/"></a></p>
+</div>
+<div class="og-over" id="over"><div class="card"><h2 id="oT"></h2><p id="oP"></p><button class="og-btn" id="next"></button></div></div>
+<script>
+(function(){
+var COLORS=["#ff4fc8","#41f0ff","#ffd23f","#5bff9b","#9b7bff","#ff8a3d","#ff4f5e","#3d8bff","#f2f2f2","#b6ff4b","#8b5a2b","#00b3a4"];
+var CAP=4,lvl=+(OG.load("tube_lvl")||1),T,sel=-1,moves=0,hist=[],extra=0;
+var $=function(i){return document.getElementById(i)};
+$("lL").textContent=OG.t("Bölüm","Level");$("lM").textContent=OG.t("Hamle","Moves");$("reset").textContent=OG.t("Baştan","Restart");
+$("next").textContent=OG.t("Sonraki bölüm","Next level");$("more").textContent=OG.t("Daha fazla ücretsiz oyun ›","More free games ›");
+$("help").textContent=OG.t("Bir tüpe dokun, sonra başka tüpe dokun: üstteki top, aynı renkli topun üstüne ya da boş tüpe geçer. Her tüpte tek renk kalsın! (+) ekstra boş tüp verir.","Tap a tube, then another: the top ball moves onto the same color or into an empty tube. Make every tube one color! (+) adds a spare tube.");
+function rng(seed){return function(){seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296}}
+function gen(L){var nc=Math.min(3+Math.floor((L-1)/3),COLORS.length),r=rng(L*7919+13),balls=[];
+ for(var c=0;c<nc;c++)for(var k=0;k<CAP;k++)balls.push(c);
+ for(var i=balls.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=balls[i];balls[i]=balls[j];balls[j]=t}
+ var t2=[];for(c=0;c<nc;c++)t2.push(balls.slice(c*CAP,c*CAP+CAP));t2.push([]);t2.push([]);
+ if(t2.slice(0,nc).some(function(tb){return tb.every(function(b){return b===tb[0]})}))return gen(L+1000);return t2}
+function start(){T=gen(lvl);sel=-1;moves=0;hist=[];extra=0;$("over").classList.remove("on");draw()}
+function solved(tb){return tb.length===0||(tb.length===CAP&&tb.every(function(b){return b===tb[0]}))}
+function draw(){var box=$("tubes");box.innerHTML="";
+ T.forEach(function(tb,i){var d=document.createElement("div");d.className="tube"+(i===sel?" sel":"")+(tb.length===CAP&&solved(tb)?" done":"");
+  tb.forEach(function(b){var e=document.createElement("div");e.className="ball";e.style.background=COLORS[b];d.appendChild(e)});
+  d.onclick=function(){tap(i)};box.appendChild(d)});
+ $("lvl").textContent=lvl;$("mv").textContent=moves;$("add").disabled=extra>=1;$("add").style.opacity=extra>=1?.4:1}
+function tap(i){if(sel<0){if(T[i].length){sel=i;OG.beep(520,.05)}draw();return}
+ if(sel===i){sel=-1;draw();return}
+ var a=T[sel],b=T[i],top=a[a.length-1];
+ if(b.length<CAP&&(b.length===0||b[b.length-1]===top)){hist.push(JSON.stringify(T));
+  var n=0;while(a.length&&a[a.length-1]===top&&b.length<CAP&&n<CAP){b.push(a.pop());n++}
+  moves++;sel=-1;OG.beep(330+b.length*60,.08,"triangle");OG.buzz(8);draw();
+  if(T.every(solved)){OG.beep(660,.15,"triangle");setTimeout(function(){OG.beep(880,.2,"triangle")},120);
+   $("oT").textContent=OG.t("Tebrikler! 🎉","Solved! 🎉");$("oP").textContent=OG.t("Bölüm "+lvl+" — "+moves+" hamle","Level "+lvl+" — "+moves+" moves");
+   lvl++;OG.save("tube_lvl",lvl);OG.best("tube",lvl-1);$("over").classList.add("on")}}
+ else{OG.beep(140,.08,"square",.04);sel=i<0?-1:(T[i].length?i:-1);draw()}}
+$("undo").onclick=function(){if(hist.length){T=JSON.parse(hist.pop());moves++;sel=-1;draw()}};
+$("reset").onclick=start;$("next").onclick=start;
+$("add").onclick=function(){if(extra<1){extra++;T.push([]);draw()}};
+start();
+})();
+</script>
+<script data-goatcounter="https://yorunge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

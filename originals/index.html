@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HemenOyna Originals — Kendi Oyunlarımız | HemenOyna</title>
+<meta name="description" content="HemenOyna'nın kendi yaptığı ücretsiz oyunlar: Neon Birleştir 2048, Renk Tüpü, Blok Patlat, Kıvrım.io ve daha fazlası. İndirme yok, hemen oyna.">
+<link rel="canonical" href="https://hemen-oyna.com/originals/">
+<meta name="theme-color" content="#12132b"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/originals/og.css">
+<style>
+main{max-width:980px;margin:0 auto;padding:10px 14px 30px}
+h1{font-size:26px;margin:14px 0 4px}h1 i{font-style:normal;color:#ff4fc8}
+.sub{color:#8a8db0;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:#1b1d3d;border:1px solid #2c2f5e;border-radius:16px;overflow:hidden;text-decoration:none;color:#e8e9f3;transition:transform .12s,border-color .12s}
+.card:hover{transform:translateY(-3px);border-color:#41f0ff}
+.card img{width:100%;aspect-ratio:48/38;object-fit:cover;display:block}
+.card div{padding:10px 12px}.card b{display:block;font-size:16px}.card small{color:#8a8db0}
+.tag{display:inline-block;background:#41f0ff22;color:#41f0ff;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;margin-top:6px}
+</style></head><body>
+<script src="/originals/og.js"></script>
+<script>OG.bar("HemenOyna Originals")</script>
+<main><h1>HemenOyna <i>Originals</i></h1><p class="sub" id="sub"></p><div class="grid" id="grid"></div>
+<p class="og-more"><a id="more" href="/"></a></p></main>
+<script>
+var GAMES=[
+ {s:"kivrim-io",n:"Kıvrım.io",tr:"Işık topla, büyü, rakipleri gövdene çarptır.",en:"Eat lights, grow, make rivals crash into you.",t:".io"},
+ {s:"blok-patlat",n:["Blok Patlat","Block Blast Puzzle"],tr:"Parçaları yerleştir, satırları patlat.",en:"Place pieces, blast full lines.",t:OG.t("Bulmaca","Puzzle")},
+ {s:"renk-tupu",n:["Renk Tüpü","Color Tubes"],tr:"Topları tüplere renk renk ayır.",en:"Sort the balls into one-color tubes.",t:OG.t("Bulmaca","Puzzle")},
+ {s:"birlestir",n:["Neon Birleştir 2048","Neon Merge 2048"],tr:"Aynı sayıları birleştir, 2048'e ulaş.",en:"Merge equal numbers, reach 2048.",t:OG.t("Birleştirme","Merge")},
+ {s:"yorunge",h:"/yorunge/?src=originals",img:"/yorunge.png",n:"Yörünge: Neon Orbit",tr:"Tek dokunuşla yön değiştir, lazerlerden kaç.",en:"One tap to flip orbit, dodge the lasers.",t:"Arcade"},
+ {s:"isgal",h:"/isgal/?src=originals",img:"/isgal.png",n:["İŞGAL","ISGAL"],tr:"Rakibin üstünden atla, kaleleri ele geçir.",en:"Jump over rivals, capture the castles.",t:OG.t("Strateji","Strategy")}
+];
+document.getElementById("sub").textContent=OG.t("Kendi tasarladığımız ücretsiz oyunlar. İndirme yok, kayıt yok.","Free games we designed ourselves. No download, no sign-up.");
+document.getElementById("more").textContent=OG.t("3.000+ oyunun hepsi ›","All 3,000+ games ›");
+if(!OG.tr)document.getElementById("more").href="/en/";
+document.getElementById("grid").innerHTML=GAMES.map(function(g){var n=Array.isArray(g.n)?OG.t(g.n[0],g.n[1]):g.n;
+ return '<a class="card" href="'+(g.h||('/originals/'+g.s+'/'+(OG.tr?'':'?lang=en')))+'"><img loading="lazy" src="'+(g.img||('/originals/'+g.s+'/kapak.jpg'))+'" alt="'+n+'"><div><b>'+n+'</b><small>'+OG.t(g.tr,g.en)+'</small><br><span class="tag">'+g.t+'</span></div></a>'}).join("");
+</script>
+<script data-goatcounter="https://yorunge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

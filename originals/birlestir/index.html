@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Neon Birleştir 2048 — Ücretsiz Oyna | HemenOyna</title>
+<meta name="description" content="Aynı sayıları kaydırıp birleştir, 2048'e ulaş! Ücretsiz, indirmeden tarayıcıda oyna. HemenOyna'nın kendi oyunu.">
+<link rel="canonical" href="https://hemen-oyna.com/originals/birlestir/">
+<meta name="theme-color" content="#12132b"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/originals/og.css">
+<style>
+#wrap{max-width:440px;margin:0 auto;padding:0 12px}
+#board{position:relative;width:100%;aspect-ratio:1;background:#0b0c1d;border-radius:16px;padding:8px;touch-action:none;border:1px solid #2c2f5e}
+.cell,.tile{position:absolute;border-radius:12px}
+.cell{background:#1b1d3d}
+.tile{display:flex;align-items:center;justify-content:center;font-weight:900;transition:left .1s,top .1s;color:#0b0c1d;user-select:none}
+.tile.new{animation:pop .16s ease-out}.tile.merged{animation:pulse .18s ease-out}
+@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
+@keyframes pulse{50%{transform:scale(1.14)}}
+#row{display:flex;gap:8px;justify-content:center;margin:12px 0}
+</style></head><body>
+<script src="/originals/og.js"></script>
+<script>OG.bar(OG.t("Neon Birleştir 2048","Neon Merge 2048"))</script>
+<div id="wrap">
+  <div class="og-hud"><div class="og-box"><small id="lS">Skor</small><span id="score">0</span></div>
+    <div class="og-box"><small id="lB">Rekor</small><span id="best">0</span></div></div>
+  <div id="board"></div>
+  <div id="row"><button class="og-btn alt" id="undo">↶</button><button class="og-btn" id="newg"></button></div>
+  <p class="og-help" id="help"></p>
+  <p class="og-more"><a id="more" href="/originals/"></a></p>
+</div>
+<div class="og-over" id="over"><div class="card"><h2 id="oT"></h2><p id="oP"></p><button class="og-btn" id="again"></button>
+  <button class="og-btn alt" id="keep" style="display:none;margin-left:6px"></button></div></div>
+<script>
+(function(){
+var N=4,G,score,best=OG.best("2048"),won=false,prev=null,ids=0,tiles=[];
+var COL={2:"#41f0ff",4:"#5ee0ff",8:"#7aa8ff",16:"#9b7bff",32:"#c35cff",64:"#ff4fc8",128:"#ff6f9e",256:"#ff9a6b",512:"#ffc24b",1024:"#ffe14b",2048:"#b6ff4b",4096:"#5bff9b"};
+var $=function(i){return document.getElementById(i)};
+$("lS").textContent=OG.t("Skor","Score");$("lB").textContent=OG.t("Rekor","Best");
+$("newg").textContent=OG.t("Yeni oyun","New game");$("again").textContent=OG.t("Tekrar oyna","Play again");
+$("keep").textContent=OG.t("Devam et","Keep going");
+$("help").textContent=OG.t("Kaydırarak (ya da ok tuşlarıyla) aynı sayıları birleştir. 2048'e ulaş!","Swipe (or use arrow keys) to merge equal numbers. Reach 2048!");
+$("more").textContent=OG.t("Daha fazla ücretsiz oyun ›","More free games ›");
+var board=$("board");
+function layout(){var w=board.clientWidth-16,g=Math.round(w*0.03),s=(w-g*(N-1))/N;return{s:s,g:g}}
+function drawCells(){board.querySelectorAll(".cell").forEach(function(c){c.remove()});var L=layout();
+ for(var r=0;r<N;r++)for(var c=0;c<N;c++){var d=document.createElement("div");d.className="cell";
+ d.style.cssText="width:"+L.s+"px;height:"+L.s+"px;left:"+(8+c*(L.s+L.g))+"px;top:"+(8+r*(L.s+L.g))+"px";board.appendChild(d)}}
+function empty(){var e=[];for(var r=0;r<N;r++)for(var c=0;c<N;c++)if(!G[r][c])e.push([r,c]);return e}
+function add(){var e=empty();if(!e.length)return;var p=e[Math.random()*e.length|0];G[p[0]][p[1]]={v:Math.random()<.9?2:4,id:++ids,n:1}}
+function start(saved){G=[];for(var r=0;r<N;r++){G.push([]);for(var c=0;c<N;c++)G[r].push(null)}score=0;won=false;prev=null;
+ if(saved&&saved.g){score=saved.s;won=saved.w;for(r=0;r<N;r++)for(c=0;c<N;c++)if(saved.g[r][c])G[r][c]={v:saved.g[r][c],id:++ids,n:1}}
+ else{add();add()}$("over").classList.remove("on");render()}
+function snap(){return{g:G.map(function(r){return r.map(function(x){return x?x.v:0})}),s:score,w:won}}
+function render(){var L=layout(),seen={};
+ for(var r=0;r<N;r++)for(var c=0;c<N;c++){var t=G[r][c];if(!t)continue;seen[t.id]=1;var el=document.getElementById("t"+t.id);
+  if(!el){el=document.createElement("div");el.id="t"+t.id;el.className="tile new";board.appendChild(el)}
+  else el.className="tile"+(t.m?" merged":"");
+  var fs=t.v<100?L.s*.45:t.v<1000?L.s*.36:L.s*.28;
+  el.style.cssText="width:"+L.s+"px;height:"+L.s+"px;left:"+(8+c*(L.s+L.g))+"px;top:"+(8+r*(L.s+L.g))+"px;font-size:"+fs+"px;background:"+(COL[t.v]||"#fff")+";box-shadow:0 0 "+(Math.min(24,Math.log2(t.v)*2))+"px "+(COL[t.v]||"#fff")+"88";
+  el.textContent=t.v;t.m=false}
+ board.querySelectorAll(".tile").forEach(function(el){if(!seen[el.id.slice(1)])el.remove()});
+ $("score").textContent=score;best=OG.best("2048",score);$("best").textContent=best;OG.save("2048",snap())}
+function move(dir){var moved=false,gain=0,before=snap();
+ for(var i=0;i<N;i++){var line=[];for(var j=0;j<N;j++){var rc=pos(dir,i,j);line.push(G[rc[0]][rc[1]])}
+  var vals=line.filter(Boolean),out=[];
+  for(var k=0;k<vals.length;k++){if(k+1<vals.length&&vals[k].v===vals[k+1].v){var nv=vals[k].v*2;out.push({v:nv,id:vals[k+1].id,m:true});gain+=nv;k++}else out.push(vals[k])}
+  while(out.length<N)out.push(null);
+  for(j=0;j<N;j++){rc=pos(dir,i,j);if((G[rc[0]][rc[1]]&&G[rc[0]][rc[1]].id)!==(out[j]&&out[j].id)||(out[j]&&out[j].m))moved=true;G[rc[0]][rc[1]]=out[j]}}
+ if(!moved)return;prev=before;score+=gain;add();render();
+ if(gain){OG.beep(300+Math.log2(gain)*60,.09,"triangle");OG.buzz(10)}else OG.beep(220,.04,"sine",.03);
+ if(!won&&G.some(function(r){return r.some(function(t){return t&&t.v>=2048})})){won=true;show(OG.t("2048! 🎉","2048! 🎉"),OG.t("Harika! Devam edip rekorunu büyütebilirsin.","Amazing! Keep going for a bigger score."),true)}
+ else if(over())show(OG.t("Oyun bitti","Game over"),OG.t("Skor: ","Score: ")+score,false)}
+function pos(dir,i,j){if(dir==="L")return[i,j];if(dir==="R")return[i,N-1-j];if(dir==="U")return[j,i];return[N-1-j,i]}
+function over(){if(empty().length)return false;for(var r=0;r<N;r++)for(var c=0;c<N;c++){var v=G[r][c].v;if((c<N-1&&G[r][c+1].v===v)||(r<N-1&&G[r+1][c].v===v))return false}return true}
+function show(t,p,keep){$("oT").textContent=t;$("oP").textContent=p;$("keep").style.display=keep?"inline-block":"none";$("over").classList.add("on")}
+document.addEventListener("keydown",function(e){var m={ArrowLeft:"L",ArrowRight:"R",ArrowUp:"U",ArrowDown:"D",a:"L",d:"R",w:"U",s:"D"}[e.key];if(m){e.preventDefault();move(m)}});
+var sx,sy;board.addEventListener("pointerdown",function(e){sx=e.clientX;sy=e.clientY});
+board.addEventListener("pointerup",function(e){if(sx==null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+ move(Math.abs(dx)>Math.abs(dy)?(dx>0?"R":"L"):(dy>0?"D":"U"))});
+$("newg").onclick=function(){start()};$("again").onclick=function(){start()};$("keep").onclick=function(){$("over").classList.remove("on")};
+$("undo").onclick=function(){if(prev){var p=prev;start(p)}};
+window.addEventListener("resize",function(){drawCells();render()});
+drawCells();start(OG.load("2048"));
+})();
+</script>
+<script data-goatcounter="https://yorunge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

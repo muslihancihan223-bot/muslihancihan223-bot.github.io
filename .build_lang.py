@@ -57,7 +57,7 @@ if(l=='tr'){u=kind?('/'+(kind=='game'?'oyun':'kategori')+'/'+s+'/'):'/'}else{u='
 h+='<a href="'+u+'">'+N[l]+'</a>'});d.innerHTML=h})();""" % (json.dumps(["tr"] + LANGS), json.dumps(NATIVE, ensure_ascii=False))
 os.makedirs(os.path.join(SITE_DIR, "assets"), exist_ok=True)
 open(os.path.join(SITE_DIR, "assets", "site.css"), "w").write(CSS)
-open(os.path.join(SITE_DIR, "assets", "langs.js"), "w").write(JS)
+open(os.path.join(SITE_DIR, "assets", "langs.js"), "w").write(JS + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".pwa.js")).read())
 
 
 def galt(sl):

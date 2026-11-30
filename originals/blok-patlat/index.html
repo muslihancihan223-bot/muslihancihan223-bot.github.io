@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Blok Patlat — Blok Bulmaca Oyunu | HemenOyna</title>
+<meta name="description" content="Parçaları 8x8 tahtaya yerleştir, satır ve sütunları doldurup patlat! Ücretsiz, indirmeden tarayıcıda oyna. HemenOyna'nın kendi oyunu.">
+<link rel="canonical" href="https://hemen-oyna.com/originals/blok-patlat/">
+<meta name="theme-color" content="#12132b"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/originals/og.css">
+<style>#wrap{max-width:440px;margin:0 auto;padding:0 10px}canvas{display:block;width:100%;touch-action:none;margin:0 auto}</style>
+</head><body>
+<script src="/originals/og.js"></script>
+<script>OG.bar(OG.t("Blok Patlat","Block Blast Puzzle"))</script>
+<div id="wrap">
+  <div class="og-hud"><div class="og-box"><small id="lS">Skor</small><span id="score">0</span></div>
+    <div class="og-box"><small id="lB">Rekor</small><span id="best">0</span></div></div>
+  <canvas id="c"></canvas>
+  <p class="og-help" id="help"></p>
+  <p class="og-more"><a id="more" href="/originals/"></a></p>
+</div>
+<div class="og-over" id="over"><div class="card"><h2 id="oT"></h2><p id="oP"></p><button class="og-btn" id="again"></button></div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+$("lS").textContent=OG.t("Skor","Score");$("lB").textContent=OG.t("Rekor","Best");$("again").textContent=OG.t("Tekrar oyna","Play again");
+$("help").textContent=OG.t("Alttaki parçaları sürükleyip tahtaya bırak. Dolan satır ve sütunlar patlar. Parçalar sığmazsa oyun biter.","Drag the pieces onto the board. Full rows and columns blast. The game ends when nothing fits.");
+$("more").textContent=OG.t("Daha fazla ücretsiz oyun ›","More free games ›");
+var N=8,cv=$("c"),x=cv.getContext("2d"),W,cell,ox,oy,trayY,G,pieces,score,best=OG.best("blok"),drag=null,fx=[];
+var COL=["#41f0ff","#ff4fc8","#ffd23f","#5bff9b","#9b7bff","#ff8a3d","#3d8bff"];
+var SH=[[[1]],[[1,1]],[[1],[1]],[[1,1,1]],[[1],[1],[1]],[[1,1,1,1]],[[1],[1],[1],[1]],[[1,1,1,1,1]],[[1],[1],[1],[1],[1]],
+[[1,1],[1,1]],[[1,1,1],[1,1,1],[1,1,1]],[[1,0],[1,1]],[[0,1],[1,1]],[[1,1],[1,0]],[[1,1],[0,1]],
+[[1,0,0],[1,0,0],[1,1,1]],[[1,1,1],[0,0,1],[0,0,1]],[[1,1,1],[0,1,0]],[[0,1,0],[1,1,1]],[[1,0],[1,1],[1,0]],[[1,1,0],[0,1,1]],[[0,1,1],[1,1,0]]];
+function size(){var w=Math.min(cv.parentNode.clientWidth,440),dpr=window.devicePixelRatio||1;W=w;cell=(w-16)/N;ox=8;oy=8;trayY=oy+cell*N+18;
+ var h=trayY+cell*3.4;cv.width=w*dpr;cv.height=h*dpr;cv.style.height=h+"px";x.setTransform(dpr,0,0,dpr,0,0)}
+function newPieces(){pieces=[];for(var i=0;i<3;i++){var s=SH[Math.random()*SH.length|0];pieces.push({s:s,c:COL[Math.random()*COL.length|0]})}}
+function start(){G=[];for(var r=0;r<N;r++){G.push([]);for(var c=0;c<N;c++)G[r].push(null)}score=0;newPieces();$("over").classList.remove("on");upd()}
+function upd(){$("score").textContent=score;best=OG.best("blok",score);$("best").textContent=best}
+function fits(s,r0,c0){for(var r=0;r<s.length;r++)for(var c=0;c<s[0].length;c++)if(s[r][c]){var R=r0+r,C=c0+c;if(R<0||C<0||R>=N||C>=N||G[R][C])return false}return true}
+function anyFit(s){for(var r=0;r<N;r++)for(var c=0;c<N;c++)if(fits(s,r,c))return true;return false}
+function trayPos(i){var slot=W/3;return{x:slot*i+slot/2,y:trayY+cell*1.5}}
+function rr(X,Y,w,h,rad,fill){x.fillStyle=fill;x.beginPath();x.moveTo(X+rad,Y);x.arcTo(X+w,Y,X+w,Y+h,rad);x.arcTo(X+w,Y+h,X,Y+h,rad);x.arcTo(X,Y+h,X,Y,rad);x.arcTo(X,Y,X+w,Y,rad);x.fill()}
+function block(X,Y,s,col,a){x.globalAlpha=a||1;rr(X+1.5,Y+1.5,s-3,s-3,s*.18,col);x.fillStyle="rgba(255,255,255,.22)";x.fillRect(X+s*.18,Y+s*.14,s*.64,s*.12);x.globalAlpha=1}
+function ghost(){if(!drag)return null;var p=pieces[drag.i],s=p.s;var c0=Math.round((drag.x-ox)/cell-s[0].length/2),r0=Math.round((drag.y-oy-cell*1.6)/cell-s.length/2);
+ return fits(s,r0,c0)?{r:r0,c:c0}:null}
+function draw(){x.clearRect(0,0,W,cv.height);rr(ox-4,oy-4,cell*N+8,cell*N+8,14,"#0b0c1d");
+ for(var r=0;r<N;r++)for(var c=0;c<N;c++){if(G[r][c])block(ox+c*cell,oy+r*cell,cell,G[r][c]);else rr(ox+c*cell+2,oy+r*cell+2,cell-4,cell-4,cell*.16,"#1b1d3d")}
+ var g=ghost();if(g){var s=pieces[drag.i].s;for(r=0;r<s.length;r++)for(c=0;c<s[0].length;c++)if(s[r][c])block(ox+(g.c+c)*cell,oy+(g.r+r)*cell,cell,pieces[drag.i].c,.35)}
+ pieces.forEach(function(p,i){if(!p)return;var sm=cell*.55,s=p.s,tp=trayPos(i);if(drag&&drag.i===i)return;var ok=anyFit(s);
+  for(var r=0;r<s.length;r++)for(var c=0;c<s[0].length;c++)if(s[r][c])block(tp.x-s[0].length*sm/2+c*sm,tp.y-s.length*sm/2+r*sm,sm,ok?p.c:"#3a3d66")});
+ if(drag){var p=pieces[drag.i],s=p.s;for(r=0;r<s.length;r++)for(c=0;c<s[0].length;c++)if(s[r][c])block(drag.x-s[0].length*cell/2+c*cell,drag.y-cell*1.6-s.length*cell/2+r*cell,cell,p.c,.92)}
+ fx=fx.filter(function(f){f.t-=1;x.globalAlpha=Math.max(0,f.t/18);x.fillStyle=f.c;x.fillRect(f.x,f.y,cell*.3,cell*.3);f.x+=f.vx;f.y+=f.vy;f.vy+=.3;x.globalAlpha=1;return f.t>0});
+ requestAnimationFrame(draw)}
+function place(i,g){var p=pieces[i],s=p.s,n=0;for(var r=0;r<s.length;r++)for(var c=0;c<s[0].length;c++)if(s[r][c]){G[g.r+r][g.c+c]=p.c;n++}
+ score+=n;pieces[i]=null;OG.beep(380,.06,"triangle");OG.buzz(8);
+ var rows=[],cols=[];for(r=0;r<N;r++)if(G[r].every(Boolean))rows.push(r);for(c=0;c<N;c++){var full=true;for(r=0;r<N;r++)if(!G[r][c])full=false;if(full)cols.push(c)}
+ var lines=rows.length+cols.length;
+ rows.forEach(function(r){for(var c=0;c<N;c++)boom(r,c)});cols.forEach(function(c){for(var r=0;r<N;r++)boom(r,c)});
+ rows.forEach(function(r){for(var c=0;c<N;c++)G[r][c]=null});cols.forEach(function(c){for(var r=0;r<N;r++)G[r][c]=null});
+ if(lines){score+=lines*10*lines;[523,659,784].slice(0,Math.min(3,lines)).forEach(function(f,k){setTimeout(function(){OG.beep(f,.12,"triangle")},k*70)});OG.buzz(25)}
+ if(pieces.every(function(q){return!q}))newPieces();upd();
+ if(!pieces.some(function(q){return q&&anyFit(q.s)})){setTimeout(function(){$("oT").textContent=OG.t("Yer kalmadı!","No more moves!");$("oP").textContent=OG.t("Skor: ","Score: ")+score+(score>=best?OG.t(" — yeni rekor! 🏆"," — new best! 🏆"):"");$("over").classList.add("on")},350)}}
+function boom(r,c){if(!G[r][c])return;for(var k=0;k<3;k++)fx.push({x:ox+c*cell+cell/2,y:oy+r*cell+cell/2,vx:(Math.random()-.5)*6,vy:-Math.random()*5,t:18,c:G[r][c]})}
+function pt(e){var b=cv.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}}
+cv.addEventListener("pointerdown",function(e){var p=pt(e);if(p.y<trayY-10)return;var i=Math.min(2,Math.floor(p.x/(W/3)));if(!pieces[i])return;drag={i:i,x:p.x,y:p.y};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",function(e){if(drag){var p=pt(e);drag.x=p.x;drag.y=p.y}});
+cv.addEventListener("pointerup",function(){if(!drag)return;var g=ghost(),i=drag.i;drag=null;if(g)place(i,g)});
+$("again").onclick=start;window.addEventListener("resize",size);
+size();start();draw();
+})();
+</script>
+<script data-goatcounter="https://yorunge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
