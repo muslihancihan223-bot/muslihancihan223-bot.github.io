@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Mayın Tarlası — Ücretsiz Oyna | HemenOyna</title>
+<meta name="description" content="Klasik mayın tarlası: sayılara bak, mayınları bul. Ücretsiz, indirmeden oyna. HemenOyna'nın kendi oyunu.">
+<link rel="canonical" href="https://hemen-oyna.com/originals/mayin-tarlasi/">
+<meta name="theme-color" content="#12132b"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/originals/og.css">
+<style>#c{display:block;margin:0 auto;touch-action:none;background:#0b0c1d}</style></head><body>
+<script src="/originals/og.js"></script>
+<script>OG.bar(OG.t("Mayın Tarlası","Minesweeper"))</script>
+<div id="wrap" style="max-width:520px;margin:0 auto;padding:0 8px">
+<div class="og-hud"><div class="og-box"><small id="lM">Mayın</small><span id="left">0</span></div><div class="og-box"><small id="lT">Süre</small><span id="tm">0</span></div><div class="og-box"><small id="lB">Rekor</small><span id="best">-</span></div></div>
+<div style="display:flex;gap:8px;justify-content:center;margin:6px 0"><button class="og-btn alt" data-l="0" id="d0"></button><button class="og-btn alt" data-l="1" id="d1"></button><button class="og-btn alt" data-l="2" id="d2"></button><button class="og-btn" id="flag">🚩</button></div>
+<div id="bd" style="display:grid;gap:3px;touch-action:manipulation;user-select:none"></div>
+<p class="og-help" id="help"></p><p class="og-more"><a id="more" href="/originals/"></a></p></div>
+<div class="og-over" id="over"><div class="card"><h2 id="oT"></h2><p id="oP"></p><button class="og-btn" id="again"></button></div></div>
+<style>.mc{aspect-ratio:1;border-radius:6px;background:#2c2f5e;display:flex;align-items:center;justify-content:center;font-weight:900;cursor:pointer}
+.mc.o{background:#12132b;border:1px solid #1b1d3d}.mc.b{background:#ff4f5e}</style>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var LV=[[9,9,10],[12,12,24],[14,16,40]],L=+(OG.load("mayin_l")||0),R,C,M,G,open,flags,first,t0,tick,flagMode=false,dead;
+$("lM").textContent=OG.t("Mayın","Mines");$("lT").textContent=OG.t("Süre","Time");$("lB").textContent=OG.t("Rekor","Best");
+["Kolay","Orta","Zor"].forEach(function(n,i){$("d"+i).textContent=OG.t(n,["Easy","Medium","Hard"][i]);$("d"+i).onclick=function(){L=i;OG.save("mayin_l",L);start()}});
+$("help").textContent=OG.t("Kareye dokunarak aç. Sayılar etrafındaki mayın sayısını gösterir. 🚩 düğmesiyle (ya da uzun basarak) bayrak koy. Mayına basmadan hepsini aç!","Tap to reveal. Numbers show nearby mines. Use 🚩 (or long-press) to flag. Clear the board without hitting a mine!");
+$("more").textContent=OG.t("Daha fazla ücretsiz oyun ›","More free games ›");$("again").textContent=OG.t("Tekrar oyna","Play again");$("again").onclick=start;
+$("flag").onclick=function(){flagMode=!flagMode;this.className="og-btn"+(flagMode?"":" alt")};
+var NC=["","#41f0ff","#5bff9b","#ffd23f","#ff8a3d","#ff4fc8","#ff4f5e","#fff","#fff"];
+function start(){R=LV[L][0];C=LV[L][1];M=LV[L][2];G=[];for(var i=0;i<R*C;i++)G.push({m:0,n:0,o:0,f:0});open=0;flags=0;first=true;dead=false;clearInterval(tick);$("tm").textContent=0;
+ for(i=0;i<3;i++)$("d"+i).className="og-btn"+(i===L?"":" alt");var b=OG.best("mayin_"+L);$("best").textContent=b?b+"s":"-";$("over").classList.remove("on");draw()}
+function nb(i){var r=i/C|0,c=i%C,o=[];for(var dr=-1;dr<2;dr++)for(var dc=-1;dc<2;dc++){var rr=r+dr,cc=c+dc;if((dr||dc)&&rr>=0&&cc>=0&&rr<R&&cc<C)o.push(rr*C+cc)}return o}
+function plant(safe){var ban=nb(safe).concat([safe]),n=0;while(n<M){var i=Math.random()*R*C|0;if(G[i].m||ban.indexOf(i)>=0)continue;G[i].m=1;n++}
+ G.forEach(function(g,i){g.n=nb(i).filter(function(j){return G[j].m}).length});t0=Date.now();tick=setInterval(function(){$("tm").textContent=((Date.now()-t0)/1000|0)},500)}
+function reveal(i){var g=G[i];if(g.o||g.f)return;g.o=1;open++;if(g.m){dead=true;return}if(!g.n)nb(i).forEach(reveal)}
+function act(i,flag){if(dead)return;var g=G[i];
+ if(flag||flagMode){if(!g.o){g.f=!g.f;flags+=g.f?1:-1;OG.beep(600,.04)}draw();return}
+ if(g.f)return;if(first){plant(i);first=false}
+ if(g.o&&g.n){var f=nb(i).filter(function(j){return G[j].f}).length;if(f===g.n)nb(i).forEach(function(j){reveal(j)})}else reveal(i);
+ if(dead){clearInterval(tick);G.forEach(function(x){if(x.m)x.o=1});OG.beep(140,.4,"sawtooth",.06);OG.buzz(80);draw();setTimeout(function(){$("oT").textContent=OG.t("Boom! 💥","Boom! 💥");$("oP").textContent=OG.t("Mayına bastın.","You hit a mine.");$("over").classList.add("on")},500);return}
+ OG.beep(420,.03,"triangle");
+ if(open===R*C-M){clearInterval(tick);var s=(Date.now()-t0)/1000|0,b=OG.best("mayin_"+L);if(!b||s<b){try{localStorage.setItem("og_best_mayin_"+L,s)}catch(e){}}
+  $("oT").textContent=OG.t("Kazandın! 🎉","You win! 🎉");$("oP").textContent=OG.t("Süre: ","Time: ")+s+"s";$("over").classList.add("on")}draw()}
+function draw(){var bd=$("bd");bd.style.gridTemplateColumns="repeat("+C+",1fr)";bd.style.fontSize=(Math.min(520,innerWidth)/C*.45)+"px";
+ bd.innerHTML=G.map(function(g,i){var t="",cl="mc";if(g.o){cl+=" o";if(g.m){t="💣";cl+=" b"}else if(g.n)t='<span style="color:'+NC[g.n]+'">'+g.n+'</span>'}else if(g.f)t="🚩";return '<div class="'+cl+'" data-i="'+i+'">'+t+'</div>'}).join("");
+ $("left").textContent=M-flags}
+var lp=null,lpFired=false;
+$("bd").addEventListener("pointerdown",function(e){var c=e.target.closest(".mc");if(!c)return;lpFired=false;lp=setTimeout(function(){lpFired=true;OG.buzz(20);act(+c.dataset.i,true)},420)});
+$("bd").addEventListener("pointerup",function(e){clearTimeout(lp);var c=e.target.closest(".mc");if(!c||lpFired)return;act(+c.dataset.i,false)});
+$("bd").addEventListener("contextmenu",function(e){e.preventDefault();var c=e.target.closest(".mc");if(c)act(+c.dataset.i,true)});
+start()})();
+</script>
+<script data-goatcounter="https://yorunge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

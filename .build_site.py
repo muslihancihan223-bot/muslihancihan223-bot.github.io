@@ -132,14 +132,14 @@ if os.path.isdir(OUT):
         p = os.path.join(OUT, n)
         shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
 
-urls = ["/", "/turkce/", "/isgal/", "/originals/", "/originals/kivrim-io/", "/originals/blok-patlat/", "/originals/renk-tupu/", "/originals/birlestir/"]
+urls = ["/", "/turkce/", "/isgal/", "/originals/", "/originals/kivrim-io/", "/originals/blok-patlat/", "/originals/renk-tupu/", "/originals/birlestir/", "/originals/tugla-kir/", "/originals/kule/", "/originals/serit-yarisi/", "/originals/kanat/", "/originals/mayin-tarlasi/", "/originals/hafiza/"]
 
 # Ana sayfa
 feat = ("<div class='feat'><img src='/yorunge.png' alt='Yörünge'><div><h2>Yörünge: Neon Orbit</h2>"
         "Tek dokunuşla yön değiştir, kırmızı lazerlerden kaç, altınları topla. Rekorunu kır!"
         "<br><a class='btn' href='https://hemen-oyna.com/yorunge/?src=hemenoyna'>Hemen Oyna ▶</a></div></div>")
 feat += ("<div class='feat'><img src='/isgal.png' alt='İŞGAL strateji oyunu'><div style='flex:1;min-width:220px'><h2>İŞGAL: Strateji Masa Oyunu</h2>Satranç ve damaya benzeyen yeni bir oyun: rakibin üzerinden atla, pinlerini kendi rengine çevir, kaleleri ele geçir. Arkadaşınla ya da bilgisayara karşı oyna!<br><a class='btn' href='/isgal/?src=hemenoyna'>Hemen Oyna ▶</a></div></div>")
-feat += ("<div class='feat'><img src='/originals/kivrim-io/kapak.jpg' alt='HemenOyna Originals'><div style='flex:1;min-width:220px'><h2>HemenOyna Originals: Kendi Oyunlarımız</h2>Kıvrım.io, Blok Patlat, Renk Tüpü ve Neon Birleştir 2048 — bizim tasarladığımız yeni oyunlar burada!<br><a class='btn' href='/originals/'>Oyunlara Git ▶</a></div></div>")
+feat += ("<div class='feat'><img src='/originals/kivrim-io/kapak.jpg' alt='HemenOyna Originals'><div style='flex:1;min-width:220px'><h2>HemenOyna Originals: Kendi Oyunlarımız</h2>Kıvrım.io, Tuğla Kır, Kule, Şerit Yarışı, Kanat, Blok Patlat, Mayın Tarlası, Hafıza ve dahası — bizim tasarladığımız 12 oyun burada!<br><a class='btn' href='/originals/'>Oyunlara Git ▶</a></div></div>")
 body = "<h1>Ücretsiz Online Oyunlar — İndirmeden Hemen Oyna</h1>" + feat
 body += "<h2>🔥 Popüler Oyunlar</h2><div class='grid'>" + "".join(card(g) for g in G[:48]) + "</div>"
 for c in MENU[:6]:

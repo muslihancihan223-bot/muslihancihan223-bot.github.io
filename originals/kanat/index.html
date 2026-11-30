@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Kanat — Ücretsiz Oyna | HemenOyna</title>
+<meta name="description" content="Dokun, kanat çırp, borulara çarpmadan uç! Ücretsiz, indirmeden tarayıcıda oyna. HemenOyna'nın kendi oyunu.">
+<link rel="canonical" href="https://hemen-oyna.com/originals/kanat/">
+<meta name="theme-color" content="#12132b"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/originals/og.css">
+<style>body{overflow:hidden}#c{display:block;margin:0 auto;touch-action:none;background:#0b0c1d}</style></head><body>
+<script src="/originals/og.js"></script>
+<script>OG.bar(OG.t("Kanat","Wing Dash"))</script>
+<canvas id="c"></canvas>
+<div class="og-over on" id="over"><div class="card"><h2 id="oT"></h2><p id="oP"></p><button class="og-btn" id="play"></button></div></div>
+<script src="/originals/arcade.js"></script>
+<script>
+var bird,pipes,gap,timer,stars;
+var g=ARC({key:"kanat",title:OG.t("Kanat","Wing Dash"),help:OG.t("Dokun ve kanat çırp! Neon kapıların arasından geç, duvarlara değme.<br>Boşluk tuşu da çalışır.","Tap to flap! Fly through the neon gates without touching them.<br>Space works too."),
+reset:function(a){bird={x:a.W*.3,y:a.H/2,v:0};pipes=[];timer=0;gap=Math.max(150,a.H*.27);stars=[];for(var i=0;i<40;i++)stars.push({x:Math.random()*a.W,y:Math.random()*a.H,s:Math.random()*2})},
+update:function(a,dt){var f=60*dt;bird.v+=.42*f;bird.y+=bird.v*f;timer-=dt;
+ if(timer<=0){timer=1.55;var h=a.H*.15+Math.random()*(a.H*.7-gap);pipes.push({x:a.W+30,top:h,scored:false})}
+ var sp=(2.8+Math.min(2,a.score*.04))*f;pipes.forEach(function(p){p.x-=sp});pipes=pipes.filter(function(p){return p.x>-80});
+ stars.forEach(function(s){s.x-=s.s*.3*f;if(s.x<0)s.x=a.W});
+ if(bird.y>a.H-10||bird.y<-40)a.end();
+ pipes.forEach(function(p){if(bird.x+14>p.x&&bird.x-14<p.x+60&&(bird.y-12<p.top||bird.y+12>p.top+gap))a.end();
+  if(!p.scored&&p.x+60<bird.x){p.scored=true;a.add(1);OG.beep(760,.06,"triangle")}})},
+draw:function(a){var x=a.x;stars.forEach(function(s){x.fillStyle="rgba(255,255,255,"+(.2+s.s*.2)+")";x.fillRect(s.x,s.y,s.s,s.s)});
+ pipes.forEach(function(p){x.fillStyle="#ff4fc8";x.shadowColor="#ff4fc8";x.shadowBlur=12;x.fillRect(p.x,0,60,p.top);x.fillRect(p.x,p.top+gap,60,a.H);x.shadowBlur=0});
+ x.save();x.translate(bird.x,bird.y);x.rotate(Math.max(-.5,Math.min(1,bird.v*.07)));x.fillStyle="#ffd23f";x.beginPath();x.ellipse(0,0,16,12,0,0,7);x.fill();
+ x.fillStyle="#fff";x.beginPath();x.arc(6,-3,4,0,7);x.fill();x.fillStyle="#0b0c1d";x.beginPath();x.arc(7,-3,2,0,7);x.fill();
+ x.fillStyle="#ff8a3d";x.beginPath();x.moveTo(14,0);x.lineTo(22,3);x.lineTo(14,5);x.fill();x.fillStyle="#41f0ff";x.beginPath();x.ellipse(-4,4,8,5,-.4,0,7);x.fill();x.restore()}});
+function flap(){if(document.getElementById("over").classList.contains("on"))return;bird.v=-7.2;OG.beep(420,.05,"sine",.05)}
+document.getElementById("c").addEventListener("pointerdown",flap);document.addEventListener("keydown",function(e){if(e.code==="Space"){e.preventDefault();flap()}});
+
+</script>
+<script data-goatcounter="https://yorunge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

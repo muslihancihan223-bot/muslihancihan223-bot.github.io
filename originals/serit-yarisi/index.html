@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Şerit Yarışı — Ücretsiz Oyna | HemenOyna</title>
+<meta name="description" content="Şerit değiştir, araçlardan kaç, puan topla! Ücretsiz, indirmeden tarayıcıda oyna. HemenOyna'nın kendi oyunu.">
+<link rel="canonical" href="https://hemen-oyna.com/originals/serit-yarisi/">
+<meta name="theme-color" content="#12132b"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/originals/og.css">
+<style>body{overflow:hidden}#c{display:block;margin:0 auto;touch-action:none;background:#0b0c1d}</style></head><body>
+<script src="/originals/og.js"></script>
+<script>OG.bar(OG.t("Şerit Yarışı","Lane Rush"))</script>
+<canvas id="c"></canvas>
+<div class="og-over on" id="over"><div class="card"><h2 id="oT"></h2><p id="oP"></p><button class="og-btn" id="play"></button></div></div>
+<script src="/originals/arcade.js"></script>
+<script>
+var car,cars,coins,road,spd,lanes,t;
+var g=ARC({key:"serit",title:OG.t("Şerit Yarışı","Lane Rush"),help:OG.t("Sağa sola dokunarak şerit değiştir, araçlara çarpma, altınları topla! Hız giderek artar.<br>Ok tuşları da çalışır.","Tap left or right to switch lanes, dodge traffic, grab coins! Speed keeps rising.<br>Arrow keys work too."),
+resize:function(W){lanes=[W*.2,W*.4,W*.6,W*.8]},
+reset:function(a){lanes=[a.W*.2,a.W*.4,a.W*.6,a.W*.8];car={l:1,x:lanes[1]};cars=[];coins=[];road=0;spd=5;t=0},
+update:function(a,dt){var f=60*dt;t+=dt;spd=Math.min(16,5+t*.18);road=(road+spd*f)%80;car.x+=(lanes[car.l]-car.x)*.3;
+ if(Math.random()<.018*f+t*.0004){var l=Math.random()*4|0;if(!cars.some(function(c){return c.y<120&&c.l===l}))cars.push({l:l,y:-90,hue:[0,40,210,280,120][Math.random()*5|0],v:.4+Math.random()*.3})}
+ if(Math.random()<.015*f)coins.push({l:Math.random()*4|0,y:-30});
+ cars.forEach(function(c){c.y+=spd*c.v*f});coins.forEach(function(c){c.y+=spd*f});
+ var cy=a.H-110;cars.forEach(function(c){if(c.l===car.l||Math.abs(lanes[c.l]-car.x)<a.W*.1){if(c.y+70>cy&&c.y<cy+70)a.end(OG.t("Çarptın!","Crash!"))}});
+ for(var i=coins.length-1;i>=0;i--){var o=coins[i];if(Math.abs(lanes[o.l]-car.x)<a.W*.1&&Math.abs(o.y-(cy+35))<40){coins.splice(i,1);a.add(5);OG.beep(990,.05,"triangle")}}
+ cars=cars.filter(function(c){if(c.y>a.H+100){a.add(1);return false}return true});coins=coins.filter(function(c){return c.y<a.H+40})},
+draw:function(a){var x=a.x,W=a.W,H=a.H,w=W*.13;x.fillStyle="#1b1d3d";x.fillRect(W*.1,0,W*.8,H);
+ x.fillStyle="#8a8db0";for(var i=1;i<4;i++)for(var y=-80+road;y<H;y+=80)x.fillRect(W*(.1+.2*i)-2,y,4,40);
+ coins.forEach(function(o){x.fillStyle="#ffd23f";x.beginPath();x.arc(lanes[o.l],o.y,12,0,7);x.fill()});
+ cars.forEach(function(c){carShape(x,lanes[c.l],c.y,w,"hsl("+c.hue+",80%,55%)",true)});
+ carShape(x,car.x,H-110,w,"#41f0ff",false)}});
+function carShape(x,cx,y,w,col,down){x.fillStyle=col;x.fillRect(cx-w/2,y,w,70);x.fillStyle="#0b0c1d";x.fillRect(cx-w/2+5,y+(down?40:12),w-10,16);x.fillStyle=down?"#ff4f5e":"#fff";x.fillRect(cx-w/2+3,y+(down?64:2),8,4);x.fillRect(cx+w/2-11,y+(down?64:2),8,4)}
+function go(d){car.l=Math.max(0,Math.min(3,car.l+d));OG.beep(500,.03)}
+document.getElementById("c").addEventListener("pointerdown",function(e){var r=e.target.getBoundingClientRect();go(e.clientX-r.left<g.W/2?-1:1)});
+document.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")go(-1);if(e.key==="ArrowRight")go(1)});
+
+</script>
+<script data-goatcounter="https://yorunge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

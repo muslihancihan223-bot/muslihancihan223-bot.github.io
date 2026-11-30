@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Kule — Ücretsiz Oyna | HemenOyna</title>
+<meta name="description" content="Blokları tam zamanında bırak, en yüksek kuleyi diz! Ücretsiz, indirmeden oyna. HemenOyna'nın kendi oyunu.">
+<link rel="canonical" href="https://hemen-oyna.com/originals/kule/">
+<meta name="theme-color" content="#12132b"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/originals/og.css">
+<style>body{overflow:hidden}#c{display:block;margin:0 auto;touch-action:none;background:#0b0c1d}</style></head><body>
+<script src="/originals/og.js"></script>
+<script>OG.bar(OG.t("Kule","Tower Stack"))</script>
+<canvas id="c"></canvas>
+<div class="og-over on" id="over"><div class="card"><h2 id="oT"></h2><p id="oP"></p><button class="og-btn" id="play"></button></div></div>
+<script src="/originals/arcade.js"></script>
+<script>
+var blocks,cur,dir,speed,cam,parts;
+var g=ARC({key:"kule",title:OG.t("Kule","Tower Stack"),help:OG.t("Kayan bloğu tam üstüne denk gelince bırak! Taşan kısım kesilir. Ne kadar yükseğe çıkabilirsin?<br>Dokun ya da boşluk tuşu.","Drop the sliding block right on top! The overhang gets cut. How high can you go?<br>Tap or press space."),
+reset:function(a){blocks=[{x:a.W/2-90,w:180,y:a.H-60,h:28,hue:190}];cam=0;speed=2.6;dir=1;parts=[];spawn(a)},
+update:function(a,dt){cur.x+=dir*speed*60*dt;if(cur.x<0){cur.x=0;dir=1}if(cur.x+cur.w>a.W){cur.x=a.W-cur.w;dir=-1}
+ var top=blocks[blocks.length-1].y;var want=Math.max(0,(a.H*.55)-top);cam+=(want-cam)*.1;
+ parts.forEach(function(p){p.y+=p.vy;p.vy+=.4});parts=parts.filter(function(p){return p.y<a.H+100})},
+draw:function(a){var x=a.x;x.save();x.translate(0,cam);
+ blocks.concat([cur]).forEach(function(b){x.fillStyle="hsl("+b.hue+",90%,60%)";x.fillRect(b.x,b.y,b.w,b.h);x.fillStyle="rgba(255,255,255,.25)";x.fillRect(b.x,b.y,b.w,5)});
+ parts.forEach(function(p){x.fillStyle="hsl("+p.hue+",90%,50%)";x.fillRect(p.x,p.y,p.w,p.h)});x.restore()}});
+function spawn(a){var t=blocks[blocks.length-1];cur={x:dir>0?0:a.W-t.w,w:t.w,y:t.y-28,h:28,hue:(t.hue+14)%360}}
+function drop(){var a=g,t=blocks[blocks.length-1],l=Math.max(cur.x,t.x),r=Math.min(cur.x+cur.w,t.x+t.w),ov=r-l;
+ if(ov<=0){parts.push({x:cur.x,y:cur.y,w:cur.w,h:cur.h,vy:0,hue:cur.hue});a.end();return}
+ if(Math.abs(cur.x-t.x)<5){cur.x=t.x;ov=t.w;l=t.x;a.add(2);OG.beep(880,.1,"triangle");OG.buzz(15)}else{
+  var cutx=cur.x<t.x?cur.x:r,cw=cur.w-ov;parts.push({x:cutx,y:cur.y,w:cw,h:cur.h,vy:0,hue:cur.hue});a.add(1);OG.beep(300+blocks.length*15,.07,"triangle")}
+ blocks.push({x:l,w:ov,y:cur.y,h:cur.h,hue:cur.hue});speed=Math.min(7,speed+.12);dir=Math.random()<.5?1:-1;spawn(a)}
+document.getElementById("c").addEventListener("pointerdown",function(){if(document.getElementById("over").classList.contains("on"))return;drop()});
+document.addEventListener("keydown",function(e){if(e.code==="Space"&&!document.getElementById("over").classList.contains("on")){e.preventDefault();drop()}});
+
+</script>
+<script data-goatcounter="https://yorunge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

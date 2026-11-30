@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Tuğla Kır — Ücretsiz Oyna | HemenOyna</title>
+<meta name="description" content="Raketle topu sektir, tüm neon tuğlaları kır! Ücretsiz, indirmeden tarayıcıda oyna. HemenOyna'nın kendi oyunu.">
+<link rel="canonical" href="https://hemen-oyna.com/originals/tugla-kir/">
+<meta name="theme-color" content="#12132b"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/originals/og.css">
+<style>body{overflow:hidden}#c{display:block;margin:0 auto;touch-action:none;background:#0b0c1d}</style></head><body>
+<script src="/originals/og.js"></script>
+<script>OG.bar(OG.t("Tuğla Kır","Brick Breaker"))</script>
+<canvas id="c"></canvas>
+<div class="og-over on" id="over"><div class="card"><h2 id="oT"></h2><p id="oP"></p><button class="og-btn" id="play"></button></div></div>
+<script src="/originals/arcade.js"></script>
+<script>
+var P,B,bricks,lives,lvl,launched;
+var COL=["#ff4fc8","#ff8a3d","#ffd23f","#5bff9b","#41f0ff","#9b7bff"];
+function build(a){bricks=[];var cols=8,rows=4+Math.min(lvl,4),bw=(a.W-20)/cols;for(var r=0;r<rows;r++)for(var c=0;c<cols;c++)if(!(lvl>1&&(r+c+lvl)%7===0))bricks.push({x:10+c*bw,y:70+r*24,w:bw-4,h:18,c:COL[r%COL.length],hp:r<lvl-1?2:1})}
+function serve(a){launched=false;B={x:P.x,y:P.y-14,vx:0,vy:0,r:7}}
+var g=ARC({key:"tugla",title:OG.t("Tuğla Kır","Brick Breaker"),help:OG.t("Raketi parmağınla ya da fareyle kaydır, topu sektir, bütün tuğlaları kır!<br>Dokun: topu fırlat. 3 can.","Slide the paddle with your finger or mouse, bounce the ball, break every brick!<br>Tap to launch. 3 lives."),
+reset:function(a){lives=3;lvl=1;P={x:a.W/2,y:a.H-40,w:Math.max(80,a.W*.2)};build(a);serve(a)},
+update:function(a,dt){if(!launched){B.x=P.x;B.y=P.y-14;return}
+ var sp=60*dt;B.x+=B.vx*sp;B.y+=B.vy*sp;
+ if(B.x<B.r||B.x>a.W-B.r){B.vx*=-1;B.x=Math.max(B.r,Math.min(a.W-B.r,B.x));OG.beep(400,.03)}
+ if(B.y<B.r){B.vy=Math.abs(B.vy);OG.beep(400,.03)}
+ if(B.vy>0&&B.y+B.r>=P.y-6&&B.y<P.y+8&&Math.abs(B.x-P.x)<P.w/2+B.r){var k=(B.x-P.x)/(P.w/2),s=Math.hypot(B.vx,B.vy);B.vx=s*Math.sin(k*1.05);B.vy=-Math.abs(s*Math.cos(k*1.05));OG.beep(300,.04,"triangle");OG.buzz(5)}
+ for(var i=bricks.length-1;i>=0;i--){var b=bricks[i];if(B.x+B.r>b.x&&B.x-B.r<b.x+b.w&&B.y+B.r>b.y&&B.y-B.r<b.y+b.h){
+  var ox=Math.min(B.x+B.r-b.x,b.x+b.w-B.x+B.r),oy=Math.min(B.y+B.r-b.y,b.y+b.h-B.y+B.r);if(ox<oy)B.vx*=-1;else B.vy*=-1;
+  b.hp--;if(b.hp<=0){bricks.splice(i,1);a.add(10);OG.beep(520+Math.random()*200,.05,"triangle")}else OG.beep(250,.05);break}}
+ if(!bricks.length){lvl++;var s=Math.hypot(B.vx,B.vy);build(a);serve(a);a.add(50)}
+ if(B.y>a.H+20){lives--;OG.buzz(40);if(lives<=0)a.end();else serve(a)}},
+draw:function(a){var x=a.x;bricks.forEach(function(b){x.fillStyle=b.c;x.globalAlpha=b.hp>1?1:.85;x.fillRect(b.x,b.y,b.w,b.h);if(b.hp>1){x.strokeStyle="#fff";x.lineWidth=2;x.strokeRect(b.x+2,b.y+2,b.w-4,b.h-4)}x.globalAlpha=1});
+ x.fillStyle="#41f0ff";x.fillRect(P.x-P.w/2,P.y-6,P.w,12);x.fillStyle="#fff";x.beginPath();x.arc(B.x,B.y,B.r,0,7);x.fill();
+ a.text("❤".repeat(Math.max(0,lives)),12,30,18,"#ff4fc8","left");a.text(OG.t("Bölüm ","Level ")+lvl,a.W-12,30,16,"#8a8db0","right");
+ if(!launched)a.text(OG.t("Dokun ve fırlat","Tap to launch"),a.W/2,a.H/2+60,18,"#8a8db0")}});
+function mv(e){var r=document.getElementById("c").getBoundingClientRect();P.x=Math.max(P.w/2,Math.min(g.W-P.w/2,e.clientX-r.left))}
+var c=document.getElementById("c");c.addEventListener("pointermove",mv);c.addEventListener("pointerdown",function(e){mv(e);if(!launched){launched=true;var s=5.2+lvl*.4;B.vx=s*.35;B.vy=-s}});
+document.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")P.x=Math.max(P.w/2,P.x-30);if(e.key==="ArrowRight")P.x=Math.min(g.W-P.w/2,P.x+30);if(e.key===" "&&!launched){launched=true;B.vx=2;B.vy=-5.6}});
+
+</script>
+<script data-goatcounter="https://yorunge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

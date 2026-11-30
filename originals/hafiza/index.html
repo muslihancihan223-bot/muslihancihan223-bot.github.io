@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Hafıza — Ücretsiz Oyna | HemenOyna</title>
+<meta name="description" content="Kartları çevir, eşleri bul, hafızanı güçlendir! Ücretsiz, indirmeden oyna. HemenOyna'nın kendi oyunu.">
+<link rel="canonical" href="https://hemen-oyna.com/originals/hafiza/">
+<meta name="theme-color" content="#12132b"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/originals/og.css">
+<style>#c{display:block;margin:0 auto;touch-action:none;background:#0b0c1d}</style></head><body>
+<script src="/originals/og.js"></script>
+<script>OG.bar(OG.t("Hafıza","Memory Match"))</script>
+<div id="wrap" style="max-width:520px;margin:0 auto;padding:0 10px">
+<div class="og-hud"><div class="og-box"><small id="lL">Bölüm</small><span id="lv">1</span></div><div class="og-box"><small id="lM">Hamle</small><span id="mv">0</span></div><div class="og-box"><small id="lB">Rekor</small><span id="best">1</span></div></div>
+<div id="bd" style="display:grid;gap:8px;perspective:600px"></div>
+<p class="og-help" id="help"></p><p class="og-more"><a id="more" href="/originals/"></a></p></div>
+<div class="og-over" id="over"><div class="card"><h2 id="oT"></h2><p id="oP"></p><button class="og-btn" id="next"></button></div></div>
+<style>.cd{aspect-ratio:3/4;position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform .3s}
+.cd.up,.cd.ok{transform:rotateY(180deg)}.cd div{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden}
+.cd .bk{background:linear-gradient(135deg,#41f0ff,#ff4fc8);font-size:26px;color:#0b0c1d;font-weight:900}.cd .fr{background:#1b1d3d;border:2px solid #41f0ff;transform:rotateY(180deg)}
+.cd.ok .fr{border-color:#5bff9b;opacity:.75}</style>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+E=Array.from("🐶🐱🦊🐼🐸🦁🐵🐧🐙🦄🐢🐝🍉🍓🍕🚀⚽🎸🌈⭐🍩🐳🦋🌵");
+var lv=+(OG.load("hafiza_lv")||1),cards,openI,lock,moves,found;
+$("lL").textContent=OG.t("Bölüm","Level");$("lM").textContent=OG.t("Hamle","Moves");$("lB").textContent=OG.t("Rekor","Best");
+$("help").textContent=OG.t("Kartları ikişer ikişer aç, aynı resimleri eşleştir. Her bölümde kart sayısı artar!","Flip two cards at a time and match the pairs. Each level adds more cards!");
+$("more").textContent=OG.t("Daha fazla ücretsiz oyun ›","More free games ›");$("next").textContent=OG.t("Sonraki bölüm","Next level");$("next").onclick=start;
+function start(){var pairs=Math.min(3+lv,12),pool=E.slice().sort(function(){return Math.random()-.5}).slice(0,pairs);cards=pool.concat(pool).sort(function(){return Math.random()-.5});
+ openI=[];lock=false;moves=0;found=0;$("over").classList.remove("on");var cols=cards.length<=8?4:cards.length<=12?4:cards.length<=20?5:6;var bd=$("bd");bd.style.gridTemplateColumns="repeat("+cols+",1fr)";
+ bd.innerHTML=cards.map(function(c,i){return '<div class="cd" data-i="'+i+'"><div class="bk">?</div><div class="fr" style="font-size:'+(Math.min(520,innerWidth)/cols*.45)+'px">'+c+'</div></div>'}).join("");
+ $("lv").textContent=lv;$("mv").textContent=0;$("best").textContent=OG.best("hafiza")||1}
+$("bd").addEventListener("click",function(e){var el=e.target.closest(".cd");if(!el||lock||el.classList.contains("up")||el.classList.contains("ok"))return;
+ el.classList.add("up");openI.push(el);OG.beep(500,.04);if(openI.length<2)return;moves++;$("mv").textContent=moves;var a=openI[0],b=openI[1];
+ if(cards[a.dataset.i]===cards[b.dataset.i]){a.classList.add("ok");b.classList.add("ok");openI=[];found+=2;OG.beep(780,.08,"triangle");OG.buzz(10);
+  if(found===cards.length){OG.best("hafiza",lv);setTimeout(function(){$("oT").textContent=OG.t("Süper hafıza! 🧠","Great memory! 🧠");$("oP").textContent=OG.t("Bölüm "+lv+" — "+moves+" hamle","Level "+lv+" — "+moves+" moves");lv++;OG.save("hafiza_lv",lv);$("over").classList.add("on")},500)}}
+ else{lock=true;setTimeout(function(){a.classList.remove("up");b.classList.remove("up");openI=[];lock=false},750)}});
+start()})();
+</script>
+<script data-goatcounter="https://yorunge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
