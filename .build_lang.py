@@ -112,6 +112,13 @@ def build(lang):
               f"<h1>{esc(T['cat_h'].format(c=GN(c)))}</h1><div class='grid'>" + "".join(card(g) for g in lst[:240]) + "</div>", f"/{lang}/category/{slug(c)}/"))
         urls.append(f"/{lang}/category/{slug(c)}/")
 
+    # dil seçiciden gelen, bu dilde olmayan kategoriler 404 vermesin: dilin ana sayfasına yönlendiren noindex sayfa
+    built = {slug(c) for c in cats}
+    for c in by_genre:
+        if slug(c) not in built:
+            built.add(slug(c))
+            write(f"/category/{slug(c)}/", f'<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="{BASE}/{lang}/"><meta http-equiv="refresh" content="0;url=/{lang}/"><title>{SITE}</title></head><body><a href="/{lang}/">{SITE}</a></body></html>')
+
     for g in G:
         genres = [x for x in (g.get("genres") or []) if GN(x)]
         gs = ", ".join(GN(x) for x in genres[:3]) or T["fun"]

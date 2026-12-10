@@ -163,6 +163,13 @@ for c in CATS:
                                   f"/kategori/{s}/"))
     urls.append(f"/kategori/{s}/")
 
+# dil seçiciden gelen, Türkçede olmayan kategoriler 404 vermesin: ana sayfaya yönlendiren noindex sayfa
+_built = {slug_tr(c) for c in CATS}
+for c in by_genre:
+    if slug_tr(c) not in _built:
+        _built.add(slug_tr(c))
+        write(f"/kategori/{slug_tr(c)}/", f'<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="{BASE}/"><meta http-equiv="refresh" content="0;url=/"><title>{SITE}</title></head><body><a href="/">{SITE}</a></body></html>')
+
 for i, g in enumerate(G):
     genres = [x for x in (g.get("genres") or []) if x in GENRE_TR]
     tr_g = ", ".join(GENRE_TR[x] for x in genres[:4]) or "eğlenceli"
